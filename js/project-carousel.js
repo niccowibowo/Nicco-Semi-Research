@@ -6,12 +6,14 @@ export function initProjectCarousel() {
     sirobot: {
       title: "SIROBOT", category: "Digital Experience / Web Development", year: "2024",
       summary: "A community-focused digital platform that brings robotics education, organizational information, and student activity together in one clear ecosystem.",
+      youtubeUrl: "https://www.youtube.com/watch?v=wzk_fX4FR78",
       facts: [["Client", "UKM Robotika POLIJE"], ["Year", "2024"], ["Role", "UX, UI, Development"], ["Scope", "Web Platform"]],
       images: [
-        ["https://picsum.photos/seed/sirobot-dashboard/1600/1100", "SIROBOT digital dashboard"],
-        ["https://picsum.photos/seed/sirobot-mobile/1600/1100", "SIROBOT mobile experience"],
-        ["https://picsum.photos/seed/sirobot-event/1600/1100", "SIROBOT event and activity interface"],
-        ["https://picsum.photos/seed/sirobot-system/1600/1100", "SIROBOT information system"]
+        ["assets/img/Modul.jpg", "SIROBOT edu Module"],
+        ["assets/img/Thumbnail Youtube.png", "SIROBOT mobile all experience"],
+        ["assets/img/All character.png", "SIROBOT character designs"],
+        ["assets/img/Macbook_Mockup_1.png", "SIROBOT Mockup on Macbook"],
+        { youtubeId: "wzk_fX4FR78", alt: "SIROBOT project video on YouTube" }
       ]
     },
     lokarupa: {
@@ -59,19 +61,39 @@ export function initProjectCarousel() {
   document.getElementById("projectCategory").textContent = project.category;
   document.getElementById("projectTitle").textContent = project.title;
   document.getElementById("projectSummary").textContent = project.summary;
+  const youtubeLink = document.getElementById("projectYoutube");
+  if (project.youtubeUrl) {
+    youtubeLink.href = project.youtubeUrl;
+    youtubeLink.hidden = false;
+  } else {
+    youtubeLink.hidden = true;
+  }
   document.getElementById("projectFacts").innerHTML = project.facts
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("");
   document.title = `${project.title} — NICCO® Project`;
 
   const track = document.getElementById("projectGalleryTrack");
   const dots = document.getElementById("galleryDots");
-  track.innerHTML = project.images.map(([src, alt], index) => `
-    <figure class="project-gallery-slide" aria-label="Project image ${index + 1} of ${project.images.length}">
-      <img src="${src}" alt="${alt}" loading="${index === 0 ? "eager" : "lazy"}" />
-      <figcaption><span>${String(index + 1).padStart(2, "0")}</span> ${alt}</figcaption>
-    </figure>`).join("");
-  dots.innerHTML = project.images.map((_, index) => `
-    <button type="button" data-gallery-slide="${index}" aria-label="Show image ${index + 1}" tabindex="${index === 0 ? "0" : "-1"}">${String(index + 1).padStart(2, "0")}</button>`).join("");
+  track.innerHTML = project.images.map((media, index) => {
+    const isVideo = !Array.isArray(media) && media.youtubeId;
+    const src = isVideo ? "" : media[0];
+    const alt = isVideo ? media.alt : media[1];
+    const content = isVideo
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${media.youtubeId}" title="${alt}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
+      : `<img src="${src}" alt="${alt}" loading="${index === 0 ? "eager" : "lazy"}" />`;
+    const label = isVideo ? "Project video" : "Project image";
+    const caption = isVideo ? "" : `<figcaption><span>${String(index + 1).padStart(2, "0")}</span> ${alt}</figcaption>`;
+    return `
+      <figure class="project-gallery-slide${isVideo ? " project-gallery-slide--video" : ""}" aria-label="${label} ${index + 1} of ${project.images.length}">
+        ${content}
+        ${caption}
+      </figure>`;
+  }).join("");
+  dots.innerHTML = project.images.map((media, index) => {
+    const isVideo = !Array.isArray(media) && media.youtubeId;
+    return `
+      <button type="button" data-gallery-slide="${index}" aria-label="Show ${isVideo ? "video" : "image"} ${index + 1}" tabindex="${index === 0 ? "0" : "-1"}">${String(index + 1).padStart(2, "0")}</button>`;
+  }).join("");
 
   const slides = Array.from(track.querySelectorAll(".project-gallery-slide"));
   const dotButtons = Array.from(dots.querySelectorAll("button"));
@@ -105,7 +127,7 @@ export function initProjectCarousel() {
 
   function startAuto() {
     stopAuto();
-    if (reduceMotion || document.hidden) return;
+    if (reduceMotion || document.hidden || project.images.some((media) => !Array.isArray(media) && media.youtubeId)) return;
     timer = window.setInterval(() => show(current + 1), 5000);
   }
 

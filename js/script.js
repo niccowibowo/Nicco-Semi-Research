@@ -48,6 +48,7 @@
       sub: "UKM Robotika POLIJE",
       category: "Digital Experience / Web Development",
       year: "2024",
+      youtubeUrl: "https://www.youtube.com/watch?v=wzk_fX4FR78",
       description:
         "Pengembangan platform digital untuk organisasi mahasiswa robotika yang berfokus pada informasi, edukasi, dan pengelolaan konten. Struktur informasi disusun agar mudah dipahami, dengan sistem konten modular dan antarmuka responsif yang mendukung kebutuhan komunitas.",
       image: "https://picsum.photos/seed/sirobot-nicco/1400/1050",
@@ -91,6 +92,7 @@
     const modalCategory = document.getElementById("modalCategory");
     const modalYear = document.getElementById("modalYear");
     const modalDesc = document.getElementById("modalDesc");
+    const modalYoutube = document.getElementById("modalYoutube");
 
     function openModal(key) {
       const data = projects[key];
@@ -105,6 +107,12 @@
       modalCategory.textContent = data.category;
       modalYear.textContent = data.year;
       modalDesc.textContent = data.description;
+      if (data.youtubeUrl) {
+        modalYoutube.href = data.youtubeUrl;
+        modalYoutube.hidden = false;
+      } else {
+        modalYoutube.hidden = true;
+      }
 
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");

@@ -785,6 +785,20 @@ h1, h2, h3, h4, h5, p { margin: 0; }
   color: var(--secondary);
 }
 .modal-desc { margin-top: 20px; color: #3d3d3d; line-height: 1.7; max-width: 62ch; }
+.modal-youtube {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--primary);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.modal-youtube[hidden] { display: none; }
+.modal-youtube span { transition: transform 0.35s var(--ease); }
+.modal-youtube:hover span { transform: translate(3px, -3px); }
 
 body.modal-open { overflow: hidden; }
 
