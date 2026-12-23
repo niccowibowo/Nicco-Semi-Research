@@ -574,12 +574,60 @@ h1, h2, h3, h4, h5, p { margin: 0; }
   font-weight: 500;
 }
 .tools-col li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
   font-size: clamp(0.95rem, 1.4vw, 1.1rem);
-  padding: 14px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--border);
   transition: color 0.3s var(--ease), padding-left 0.4s var(--ease);
 }
-.tools-col li:hover { color: var(--accent); padding-left: 8px; }
+.tool-name { position: relative; z-index: 1; }
+.tool-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  border-radius: 10px;
+  background: #f1f0ea;
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  box-shadow: 0 7px 14px rgba(23, 23, 23, 0.08), inset 0 1px 0 rgba(255,255,255,0.72);
+  opacity: 0;
+  transform: translateY(12px) scale(0.82) rotate(-7deg);
+  transition: opacity 0.38s var(--ease), transform 0.48s var(--ease), box-shadow 0.38s var(--ease);
+}
+.tool-icon img {
+  width: 28px;
+  height: 28px;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+.tools-col li:hover,
+.tools-col li:focus-within { color: var(--accent); }
+.tools-col li:hover .tool-icon,
+.tools-col li:focus-within .tool-icon {
+  opacity: 1;
+  transform: translateY(-5px) scale(1) rotate(0deg);
+  box-shadow: 0 14px 24px rgba(23, 23, 23, 0.16), inset 0 1px 0 rgba(255,255,255,0.72);
+}
+.tool-icon--ai { background: #f0ad4e; }
+.tool-icon--ps { background: #8ec8ef; }
+.tool-icon--figma { background: #f5aaa1; }
+.tool-icon--ae { background: #c7a8ee; }
+.tool-icon--html { background: #f3a08a; }
+.tool-icon--css { background: #9dc7e8; }
+.tool-icon--js { background: #f3d675; }
+.tool-icon--blender { background: #f1a16d; }
+.tool-icon--motion { background: #c1c9b2; }
 
 /* ---------- 13. CONTACT ---------- */
 .contact { padding-bottom: clamp(80px, 10vw, 140px); }
@@ -808,8 +856,15 @@ body.modal-open { overflow: hidden; }
   .hero--cinematic { height: 760px; min-height: 760px; }
   .hero-reference-kicker { max-width: 28ch; line-height: 1.5; }
   .hero-reference-title { font-size: clamp(3rem, 14.5vw, 4.6rem); }
-  .hero-reference-actions { width: 100%; }
-  .hero-reference-actions a { flex: 1; padding-inline: 12px; }
+  .hero-reference-actions { width: 100%; gap: 8px; }
+  .hero-reference-actions a {
+    min-width: 0;
+    min-height: 50px;
+    flex: 1;
+    justify-content: center;
+    padding-inline: 10px;
+  }
+  .hero-reference-actions a::after { margin-left: 6px; }
   .hero-reference-meta span:last-child { display: none; }
 }
 
@@ -925,20 +980,63 @@ body.modal-open { overflow: hidden; }
   border-color: #ff9e62;
   color: #07142d;
 }
+.hero-reference-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
 .hero-reference-actions a {
-  border-color: rgba(255,158,98,0.58);
+  position: relative;
+  min-width: 152px;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 158, 98, 0.68);
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease);
 }
-.hero-carousel-controls > button {
-  border-color: rgba(255,158,98,0.42);
+.hero-reference-actions a::after {
+  content: "↗";
+  font-size: 0.92rem;
+  line-height: 1;
+  transition: transform 0.35s var(--ease);
 }
-.hero-carousel-dots button.is-active {
-  border-bottom-color: #ff9e62;
-  color: #ff9e62;
+.hero-call {
+  background: #ff9e62;
+  border-color: #ff9e62 !important;
+  color: #07142d;
 }
-.hero-reference-meta {
-  color: rgba(255,158,98,0.68);
+.hero-call:hover {
+  background: #ffc09a;
+  border-color: #ffc09a !important;
+}
+.hero-project:hover {
+  background: #f7f7f4;
+  border-color: #f7f7f4;
+  color: #07142d;
+}
+.hero-reference-actions a:hover::after,
+.hero-reference-actions a:focus-visible::after {
+  transform: translate(3px, -3px);
+}
+.hero-reference-actions a:focus-visible {
+  outline: 2px solid #ff9e62;
+  outline-offset: 4px;
 }
 
-.hero--cinematic {
-  background: #091b33;
+@media (max-width: 860px) {
+  .tool-icon {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-4deg);
+  }
 }
