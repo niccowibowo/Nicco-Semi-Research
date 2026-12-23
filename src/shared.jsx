@@ -191,34 +191,89 @@ export function Footer() {
         previousTime = time;
         const width = stage.clientWidth;
         const height = stage.clientHeight;
+        const bodies = Array.from(physicsRef.current.values());
 
-        physicsRef.current.forEach((body) => {
-          const halfWidth = Math.min(body.element.offsetWidth / 2, width / 2);
-          const halfHeight = Math.min(body.element.offsetHeight / 2, height / 2);
+        const boundsFor = (body) => {
+          const angle = body.rotation * (Math.PI / 180);
+          const boxWidth = Math.abs(Math.cos(angle)) * body.element.offsetWidth
+            + Math.abs(Math.sin(angle)) * body.element.offsetHeight;
+          const boxHeight = Math.abs(Math.sin(angle)) * body.element.offsetWidth
+            + Math.abs(Math.cos(angle)) * body.element.offsetHeight;
+          return {
+            halfWidth: Math.min(boxWidth / 2, width / 2),
+            halfHeight: Math.min(boxHeight / 2, height / 2),
+            mass: Math.max(1, (boxWidth * boxHeight) / 2500)
+          };
+        };
+        const containBody = (body) => {
+          const { halfWidth, halfHeight } = boundsFor(body);
+          if (body.x < halfWidth) {
+            body.x = halfWidth;
+            if (body.vx < 0) body.vx *= -0.72;
+          } else if (body.x > width - halfWidth) {
+            body.x = width - halfWidth;
+            if (body.vx > 0) body.vx *= -0.72;
+          }
+          if (body.y < halfHeight) {
+            body.y = halfHeight;
+            if (body.vy < 0) body.vy *= -0.64;
+          } else if (body.y > height - halfHeight) {
+            body.y = height - halfHeight;
+            if (body.vy > 0) body.vy *= -0.64;
+          }
+        };
+
+        bodies.forEach((body) => {
           body.vx += gravityRef.current.x * delta;
           body.vy += gravityRef.current.y * delta;
           body.x += body.vx * delta;
           body.y += body.vy * delta;
-          body.rotation += body.angularVelocity * delta;
-
-          if (body.x < halfWidth || body.x > width - halfWidth) {
-            body.x = Math.max(halfWidth, Math.min(width - halfWidth, body.x));
-            body.vx *= -0.72;
-            body.angularVelocity *= 0.82;
-          }
-          if (body.y < halfHeight) {
-            body.y = halfHeight;
-            body.vy = Math.abs(body.vy) * 0.64;
-            body.angularVelocity *= 0.86;
-          } else if (body.y > height - halfHeight) {
-            body.y = height - halfHeight;
-            body.vy = Math.abs(body.vy) < 48 ? 0 : -Math.abs(body.vy) * 0.64;
-            body.angularVelocity *= 0.86;
-          }
+          body.rotation = (body.rotation + body.angularVelocity * delta) % 360;
           body.vx *= Math.pow(0.992, delta * 60);
-          applyPosition(body);
+          containBody(body);
         });
 
+        for (let iteration = 0; iteration < 4; iteration += 1) {
+          for (let firstIndex = 0; firstIndex < bodies.length; firstIndex += 1) {
+            const first = bodies[firstIndex];
+            for (let secondIndex = firstIndex + 1; secondIndex < bodies.length; secondIndex += 1) {
+              const second = bodies[secondIndex];
+              if (first === dragRef.current?.body || second === dragRef.current?.body) continue;
+
+              const firstBounds = boundsFor(first);
+              const secondBounds = boundsFor(second);
+              const differenceX = second.x - first.x;
+              const differenceY = second.y - first.y;
+              const overlapX = firstBounds.halfWidth + secondBounds.halfWidth - Math.abs(differenceX);
+              const overlapY = firstBounds.halfHeight + secondBounds.halfHeight - Math.abs(differenceY);
+              if (overlapX <= 0 || overlapY <= 0) continue;
+
+              const normalX = overlapX < overlapY ? (differenceX < 0 ? -1 : 1) : 0;
+              const normalY = normalX === 0 ? (differenceY < 0 ? -1 : 1) : 0;
+              const overlap = normalX ? overlapX : overlapY;
+              const inverseFirstMass = 1 / firstBounds.mass;
+              const inverseSecondMass = 1 / secondBounds.mass;
+              const inverseMassSum = inverseFirstMass + inverseSecondMass;
+              first.x -= normalX * overlap * (inverseFirstMass / inverseMassSum);
+              first.y -= normalY * overlap * (inverseFirstMass / inverseMassSum);
+              second.x += normalX * overlap * (inverseSecondMass / inverseMassSum);
+              second.y += normalY * overlap * (inverseSecondMass / inverseMassSum);
+
+              const relativeVelocity = (second.vx - first.vx) * normalX
+                + (second.vy - first.vy) * normalY;
+              if (relativeVelocity < 0) {
+                const impulse = -(1 + 0.42) * relativeVelocity / inverseMassSum;
+                first.vx -= impulse * normalX * inverseFirstMass;
+                first.vy -= impulse * normalY * inverseFirstMass;
+                second.vx += impulse * normalX * inverseSecondMass;
+                second.vy += impulse * normalY * inverseSecondMass;
+              }
+            }
+          }
+          bodies.forEach(containBody);
+        }
+
+        bodies.forEach(applyPosition);
         frame = window.requestAnimationFrame(animate);
       };
       frame = window.requestAnimationFrame(animate);
