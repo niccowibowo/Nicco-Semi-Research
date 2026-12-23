@@ -9,41 +9,6 @@ const navigation = [
   ["contact", "contact.html", "Contact", "05"]
 ];
 
-export function SiteLoader() {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const startedAt = performance.now();
-    const root = document.documentElement;
-    let timer;
-    root.classList.add("is-loading");
-    const finish = () => {
-      timer = window.setTimeout(() => {
-        root.classList.remove("is-loading");
-        timer = window.setTimeout(() => setVisible(false), 550);
-      }, Math.max(0, 500 - (performance.now() - startedAt)));
-    };
-    if (document.readyState === "complete") finish();
-    else window.addEventListener("load", finish, { once: true });
-    return () => {
-      window.removeEventListener("load", finish);
-      window.clearTimeout(timer);
-      root.classList.remove("is-loading");
-    };
-  }, []);
-
-  if (!visible) return null;
-  return (
-    <div className="site-loader" role="status" aria-label="Loading NICCO website">
-      <div className="site-loader-content">
-        <span className="site-loader-mark">NICCO<sup>®</sup></span>
-        <p>Preparing your experience</p>
-        <div className="site-loader-track" aria-hidden="true"><span /></div>
-      </div>
-    </div>
-  );
-}
-
 export function Cursor() {
   const cursorRef = useRef(null);
   const followerRef = useRef(null);

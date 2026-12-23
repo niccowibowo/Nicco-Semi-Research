@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Cursor, Footer, Navbar, SiteLoader } from "./shared.jsx";
+import { Cursor, Footer, Navbar } from "./shared.jsx";
 
 const pageLoaders = {
   home: lazy(() => import("./pages/Home.jsx")),
@@ -87,12 +87,11 @@ export default function App() {
   const activePage = route === "article" ? "journal" : route === "project" ? "work" : route;
 
   return <>
-    {route === "home" && <SiteLoader />}
     <a className="skip-link" href="#main">Skip to content</a>
     <Cursor />
     <Navbar activePage={activePage} />
     <main id="main">
-      <Suspense fallback={<div className="app-loading" role="status">Loading page…</div>}>
+      <Suspense fallback={null}>
         <Page />
       </Suspense>
     </main>
