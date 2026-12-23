@@ -11,7 +11,7 @@ export function initProjectCarousel() {
       images: [
         ["assets/img/Modul.jpg", "SIROBOT edu Module"],
         ["assets/img/Thumbnail Youtube.png", "SIROBOT mobile all experience"],
-        ["assets/img/All character.png", "SIROBOT character designs"],
+        ["assets/img/All character.png", "SIROBOT character designsgt"],
         ["assets/img/Macbook_Mockup_1.png", "SIROBOT Mockup on Macbook"],
         { youtubeId: "wzk_fX4FR78", alt: "SIROBOT project video on YouTube" }
       ]
