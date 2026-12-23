@@ -1,0 +1,480 @@
+import { useEffect, useRef, useState } from "react";
+import { toolGroups, workCards } from "./data.js";
+
+const navigation = [
+  ["home", "index.html#home", "Home", "01"],
+  ["work", "works.html#work", "Work", "02"],
+  ["about", "about.html#about", "About", "03"],
+  ["journal", "journal.html", "Journal", "04"],
+  ["contact", "contact.html", "Contact", "05"]
+];
+
+export function SiteLoader() {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const startedAt = performance.now();
+    const root = document.documentElement;
+    let timer;
+    root.classList.add("is-loading");
+    const finish = () => {
+      timer = window.setTimeout(() => {
+        root.classList.remove("is-loading");
+        timer = window.setTimeout(() => setVisible(false), 550);
+      }, Math.max(0, 500 - (performance.now() - startedAt)));
+    };
+    if (document.readyState === "complete") finish();
+    else window.addEventListener("load", finish, { once: true });
+    return () => {
+      window.removeEventListener("load", finish);
+      window.clearTimeout(timer);
+      root.classList.remove("is-loading");
+    };
+  }, []);
+
+  if (!visible) return null;
+  return (
+    <div className="site-loader" role="status" aria-label="Loading NICCO website">
+      <div className="site-loader-content">
+        <span className="site-loader-mark">NICCO<sup>®</sup></span>
+        <p>Preparing your experience</p>
+        <div className="site-loader-track" aria-hidden="true"><span /></div>
+      </div>
+    </div>
+  );
+}
+
+export function Cursor() {
+  const cursorRef = useRef(null);
+  const followerRef = useRef(null);
+
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cursor = cursorRef.current;
+    const follower = followerRef.current;
+    let frame = 0;
+    let x = -100;
+    let y = -100;
+    let followX = -100;
+    let followY = -100;
+
+    const onMove = (event) => {
+      x = event.clientX;
+      y = event.clientY;
+      cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (!frame) frame = requestAnimationFrame(animate);
+    };
+    const animate = () => {
+      followX += (x - followX) * 0.16;
+      followY += (y - followY) * 0.16;
+      follower.style.transform = `translate3d(${followX}px, ${followY}px, 0)`;
+      if (Math.abs(x - followX) + Math.abs(y - followY) > 0.2) frame = requestAnimationFrame(animate);
+      else frame = 0;
+    };
+    const onOver = (event) => {
+      if (event.target.closest("a, button, [data-cursor-hover], .work-image")) follower.classList.add("is-hover");
+    };
+    const onOut = (event) => {
+      if (event.target.closest("a, button, [data-cursor-hover], .work-image")) follower.classList.remove("is-hover");
+    };
+
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerover", onOver);
+    document.addEventListener("pointerout", onOut);
+    return () => {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerover", onOver);
+      document.removeEventListener("pointerout", onOut);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return <>
+    <div className="cursor" ref={cursorRef} aria-hidden="true" />
+    <div className="cursor-follower" ref={followerRef} aria-hidden="true" />
+  </>;
+}
+
+export function Navbar({ activePage }) {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(window.scrollY > 80);
+
+  useEffect(() => {
+    const updateScroll = () => setScrolled(window.scrollY > 80);
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+
+  return <>
+    <header className={`site-header${scrolled ? " scrolled" : ""}`} id="siteHeader">
+      <nav className="nav" aria-label="Primary">
+        <a href="index.html#home" className="nav-logo" aria-label="NICCO homepage">
+          <img src="assets/Logo.svg" alt="NICCO® Logo" />
+        </a>
+        <ul className="nav-links">
+          {navigation.map(([key, href, label]) => (
+            <li key={key}><a className={activePage === key ? "is-active" : ""} aria-current={activePage === key ? "page" : undefined} href={href}>{label}</a></li>
+          ))}
+        </ul>
+        <button className={`menu-toggle${open ? " is-open" : ""}`} id="menuToggle" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobileMenu" onClick={() => setOpen((value) => !value)}>
+          <span /><span />
+        </button>
+      </nav>
+    </header>
+    <div className={`mobile-menu${open ? " is-open" : ""}`} id="mobileMenu" aria-hidden={!open}>
+      <nav className="mobile-menu-inner" aria-label="Mobile">
+        <ul>
+          {navigation.map(([key, href, label, number]) => (
+            <li className={activePage === key ? "is-active" : ""} key={key}>
+              <a href={href} aria-current={activePage === key ? "page" : undefined} onClick={() => setOpen(false)}><span>{number}</span>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="mobile-menu-footer">
+        <a href="mailto:niccowibowo0@gmail.com">niccowibowo0@gmail.com</a>
+        <div className="mobile-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </>;
+}
+
+const initialPositions = {
+  logo: [50, 51],
+  disc: [9, 30],
+  square: [23, 72],
+  dot: [37, 19],
+  diamond: [62, 21],
+  ring: [79, 64],
+  pill: [91, 26],
+  triangle: [47, 78],
+  outline: [68, 79]
+};
+
+const shapes = [
+  ["disc", "Lingkaran coral"],
+  ["square", "Kotak hijau"],
+  ["dot", "Titik putih"],
+  ["diamond", "Belah ketupat biru"],
+  ["ring", "Cincin kuning"],
+  ["pill", "Pil merah muda"],
+  ["triangle", "Segitiga merah muda"],
+  ["outline", "Kotak garis putih"]
+];
+
+export function Footer() {
+  const [positions, setPositions] = useState(initialPositions);
+  const [dragging, setDragging] = useState("");
+  const stageRef = useRef(null);
+  const dragRef = useRef(null);
+  const movedLogo = useRef(false);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const startDrag = (event, key) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const stage = stageRef.current;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = {
+      key,
+      moved: false,
+      offsetX: event.clientX - (rect.left + rect.width / 2),
+      offsetY: event.clientY - (rect.top + rect.height / 2)
+    };
+    setDragging(key);
+    if (key === "logo") movedLogo.current = false;
+    event.preventDefault();
+    event.currentTarget.focus({ preventScroll: true });
+  };
+
+  const moveDrag = (event) => {
+    if (!dragRef.current || !stageRef.current) return;
+    const drag = dragRef.current;
+    if (Math.abs(event.movementX) + Math.abs(event.movementY) > 2) {
+      drag.moved = true;
+      if (drag.key === "logo") movedLogo.current = true;
+    }
+    const rect = stageRef.current.getBoundingClientRect();
+    const x = Math.max(4, Math.min(96, ((event.clientX - rect.left - drag.offsetX) / rect.width) * 100));
+    const y = Math.max(6, Math.min(94, ((event.clientY - rect.top - drag.offsetY) / rect.height) * 100));
+    setPositions((current) => ({ ...current, [drag.key]: [x, y] }));
+  };
+
+  const finishDrag = () => {
+    dragRef.current = null;
+    setDragging("");
+  };
+
+  const moveWithKeyboard = (event, key) => {
+    const direction = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1]
+    }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const rect = stageRef.current.getBoundingClientRect();
+    const step = event.shiftKey ? 32 : 14;
+    setPositions((current) => {
+      const [x, y] = current[key];
+      return {
+        ...current,
+        [key]: [
+          Math.max(4, Math.min(96, x + (direction[0] * step / rect.width) * 100)),
+          Math.max(6, Math.min(94, y + (direction[1] * step / rect.height) * 100))
+        ]
+      };
+    });
+  };
+
+  const positionStyle = (key, angle = 0) => ({
+    "--x": `${positions[key][0]}%`,
+    "--y": `${positions[key][1]}%`,
+    "--rotate": `${angle}deg`
+  });
+
+  return <footer className="footer">
+    <section className="footer-lab" aria-labelledby="footerLabTitle">
+      <div className="footer-lab-inner">
+        <div className="footer-lab-meta">
+          <h2 id="footerLabTitle">NICCO® / FORM STUDY</h2>
+          <button className="footer-lab-reset" type="button" title="Reset positions" aria-label="Reset posisi bentuk" onClick={() => setPositions(initialPositions)}>↺</button>
+        </div>
+        <div className="footer-lab-stage" ref={stageRef} id="footerPlayground" role="group" aria-label="Bentuk geometris yang bisa dipindahkan" tabIndex={-1} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag}>
+          <a
+            href="index.html#home"
+            className={`footer-logo${dragging === "logo" ? " is-dragging" : ""}`}
+            style={positionStyle("logo")}
+            aria-label="NICCO, seret untuk memindahkan atau tekan Enter untuk kembali ke atas"
+            aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"
+            onPointerDown={(event) => startDrag(event, "logo")}
+            onKeyDown={(event) => moveWithKeyboard(event, "logo")}
+            onClick={(event) => {
+              if (!movedLogo.current) return;
+              event.preventDefault();
+              movedLogo.current = false;
+            }}
+          >
+            {"NICCO".split("").map((letter, index) => <span className="footer-logo-letter" key={`${letter}-${index}`} aria-hidden="true">{letter}</span>)}
+            <sup aria-hidden="true">®</sup>
+          </a>
+          {shapes.map(([key, label], index) => (
+            <button
+              className={`geo-shape geo-shape--${key}${dragging === key ? " is-dragging" : ""}`}
+              style={positionStyle(key, [-12, 8, 0, 18, -10, 12, -5, 14][index])}
+              type="button"
+              key={key}
+              aria-label={`${label}. Gunakan tombol panah untuk memindahkan.`}
+              aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"
+              onPointerDown={(event) => startDrag(event, key)}
+              onKeyDown={(event) => moveWithKeyboard(event, key)}
+            ><span /></button>
+          ))}
+        </div>
+      </div>
+    </section>
+    <div className="footer-top">
+      <div className="footer-brand">
+        <p>Independent Creative Studio.<br />Turning ideas into meaningful digital experiences.</p>
+      </div>
+      <nav className="footer-nav" aria-label="Footer">
+        <div>
+          <h5>Navigate</h5>
+          <a href="index.html#home">Home</a>
+          <a href="works.html#work">Work</a>
+          <a href="about.html#about">About</a>
+          <a href="journal.html">Journal</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h5>Social</h5>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:niccowibowo0@gmail.com">Email</a>
+        </div>
+      </nav>
+    </div>
+    <div className="footer-bottom">
+      <span>© <span id="year">{new Date().getFullYear()}</span> NICCO®. All rights reserved.</span>
+      <button className="back-top" id="backTop" type="button" onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })}>Back to top <span aria-hidden="true">↑</span></button>
+    </div>
+  </footer>;
+}
+
+export function AboutSection() {
+  const aboutImageRef = useRef(null);
+
+  useEffect(() => {
+    const card = aboutImageRef.current;
+    const supportsTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!card || !supportsTilt || reduceMotion) return undefined;
+
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    const updateTilt = () => {
+      frame = 0;
+      const bounds = card.getBoundingClientRect();
+      const horizontal = ((pointerX - bounds.left) / bounds.width) * 2 - 1;
+      const vertical = ((pointerY - bounds.top) / bounds.height) * 2 - 1;
+      card.style.transform = `perspective(900px) rotateX(${-vertical * 7}deg) rotateY(${horizontal * 7}deg) scale3d(1.015, 1.015, 1.015)`;
+    };
+    const handlePointerMove = (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!frame) frame = window.requestAnimationFrame(updateTilt);
+    };
+    const resetTilt = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      card.style.removeProperty("transform");
+    };
+
+    card.addEventListener("pointermove", handlePointerMove);
+    card.addEventListener("pointerleave", resetTilt);
+    return () => {
+      card.removeEventListener("pointermove", handlePointerMove);
+      card.removeEventListener("pointerleave", resetTilt);
+      resetTilt();
+    };
+  }, []);
+
+  return <section id="about" className="section about">
+    <div className="container">
+      <div className="section-head">
+        <h1 className="section-label selected-works-heading" data-reveal>About</h1>
+        <span className="section-count" data-reveal data-delay="1">(01)</span>
+      </div>
+      <div className="about-grid">
+        <div className="about-visual" data-reveal>
+          <div className="about-image" data-about-tilt ref={aboutImageRef}>
+            <img src="assets/img/My Profile.png" alt="Portrait of Nicco" loading="lazy" />
+          </div>
+          <p className="about-caption">Nicco — Creative Developer &amp; Visual Designer, Indonesia.</p>
+        </div>
+        <div className="about-content">
+          <h2 className="section-title reveal-words">
+            <span className="line"><span className="word" style={{ "--d": ".05s" }}><span>More</span></span>
+              <span className="word" style={{ "--d": ".1s" }}><span>Than</span></span>
+              <span className="word" style={{ "--d": ".15s" }}><span>Just</span></span>
+              <span className="word" style={{ "--d": ".2s" }}><span><em>Design.</em></span></span>
+            </span>
+          </h2>
+          <div className="about-text" data-reveal data-delay="1">
+            <p>Saya Nicco — seorang creative enthusiast yang tertarik pada persimpangan antara <strong>visual communication</strong>, <strong>graphic design</strong>, <strong>UI/UX design</strong>, <strong>branding</strong>, dan <strong>web development</strong>.</p>
+            <p>Saya menggabungkan kreativitas dan teknologi untuk membangun identitas visual serta pengalaman digital yang bermakna — bukan sekadar tampilan yang menarik, tetapi sesuatu yang punya alasan untuk ada.</p>
+          </div>
+          <div className="about-columns">
+            <div className="about-block" data-reveal data-delay="2">
+              <h4>Philosophy</h4>
+              <p>Design is a way of thinking. Reduce until only the essential remains, then let typography, space, and rhythm do the talking.</p>
+            </div>
+            <div className="about-block" data-reveal data-delay="3">
+              <h4>Approach</h4>
+              <p>Understand first, then build. Every decision — from grid to motion — serves clarity, character, and the people who use it.</p>
+            </div>
+          </div>
+          <ul className="about-skills" data-reveal data-delay="4">
+            {["Graphic Design", "Brand Identity", "UI/UX Design", "Web Development", "Creative Coding", "Digital Experience", "Motion & Visual Design"].map((skill) => <li key={skill}>{skill}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
+export function ToolsSection() {
+  return <section className="section tools">
+    <div className="container">
+      <div className="section-head">
+        <h1 className="section-label selected-works-heading" data-reveal>Tools &amp; Expertise</h1>
+        <span className="section-count" data-reveal data-delay="1">(05)</span>
+      </div>
+      <div className="tools-grid">
+        {toolGroups.map((group, groupIndex) => (
+          <div className="tools-col" data-reveal data-delay={groupIndex} key={group.title}>
+            <h4>{group.title}</h4>
+            <ul>
+              {group.tools.map(([name, logo, iconClass]) => (
+                <li key={name}>
+                  <span className={`tool-icon tool-icon--${iconClass}`} aria-hidden="true"><img src={logo} alt="" loading="lazy" /></span>
+                  <span className="tool-name">{name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>;
+}
+
+export function SelectedWorks() {
+  const [industry, setIndustry] = useState("all");
+  const [service, setService] = useState("all");
+  const [sort, setSort] = useState("asc");
+
+  const visible = workCards
+    .filter((item) => (industry === "all" || item.industry === industry) && (service === "all" || item.services.includes(service)))
+    .sort((a, b) => sort === "desc" ? b.year - a.year || workCards.indexOf(a) - workCards.indexOf(b) : a.year - b.year || workCards.indexOf(a) - workCards.indexOf(b));
+
+  return <section id="work" className="section work">
+    <div className="container">
+      <div className="section-head">
+        <h1 className="section-label selected-works-heading" data-reveal>Selected Works</h1>
+        <div className="work-toolbar" data-reveal data-delay="1">
+          <div className="work-filter">
+            <label htmlFor="industryFilter">Industry</label>
+            <select id="industryFilter" aria-label="Filter proyek berdasarkan industri" value={industry} onChange={(event) => setIndustry(event.target.value)}>
+              <option value="all">All Industries</option><option value="education">Education</option><option value="creative">Creative</option><option value="government">Government</option><option value="art">Art &amp; Culture</option>
+            </select>
+          </div>
+          <div className="work-filter">
+            <label htmlFor="serviceFilter">Services</label>
+            <select id="serviceFilter" aria-label="Filter proyek berdasarkan layanan" value={service} onChange={(event) => setService(event.target.value)}>
+              <option value="all">All Services</option><option value="web-development">Web Development</option><option value="branding">Brand Identity</option><option value="uiux">UI/UX Design</option><option value="graphic-design">Graphic Design</option><option value="creative-exploration">Creative Exploration</option>
+            </select>
+          </div>
+          <div className="work-filter work-sort">
+            <label htmlFor="workSort">Year</label>
+            <select id="workSort" aria-label="Urutkan proyek berdasarkan tahun" value={sort} onChange={(event) => setSort(event.target.value)}>
+              <option value="asc">Oldest</option><option value="desc">Newest</option>
+            </select>
+          </div>
+          <span className="section-count" id="workCount">({String(visible.length).padStart(2, "0")})</span>
+        </div>
+      </div>
+      <div className="works-grid">
+        {visible.map((item, index) => (
+          <article className={`work-item work-item--${["a", "b", "c", "d"][index] || "a"}`} data-reveal key={item.id}>
+            <a className="work-image" href={`project.html?project=${item.id}`} aria-label={`View ${item.title} project`}>
+              <img src={item.image} alt={item.imageAlt} loading="lazy" />
+              <span className="work-view">View Project ↗</span>
+            </a>
+            <div className="work-info">
+              <div className="work-info-top"><h3 className="work-title">{item.title}</h3><span className="work-year">{item.year}</span></div>
+              <p className="work-cat">{item.category}</p>
+              <p className="work-desc">{item.description}</p>
+              <a className="work-btn" href={`project.html?project=${item.id}`}>View Project <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>;
+}

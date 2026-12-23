@@ -1,51 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Journal — NICCO® Creative Developer &amp; Visual Designer</title>
-  <meta name="description" content="Design notes, creative process, project updates, and visual culture by NICCO®." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/navbar.css" />
-  <link rel="stylesheet" href="css/footer.css" />
-  <link rel="stylesheet" href="css/journal.css" />
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
-
-  <div data-include="components/navbar.html"></div>
-
-  <main id="main">
-    <section class="journal-page" aria-labelledby="journalTitle">
-      <div class="container">
-        <header class="journal-head">
-          <div>
-            <p class="journal-label">Journal / Notes &amp; News</p>
-            <h1 id="journalTitle">Ideas in <em>progress.</em></h1>
-          </div>
-          <p class="journal-intro">Catatan tentang proses kreatif, budaya visual, teknologi, dan perkembangan terbaru dari studio NICCO®.</p>
-        </header>
-
-        <div data-include="components/journal-list.html"></div>
-
-        <aside class="journal-newsletter" aria-label="Journal newsletter">
-          <p>Occasional notes on design, process, and new work.</p>
-          <a href="contact.html">Join the conversation ↗</a>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <div data-include="components/journal-card.html"></div>
-
-  <div data-include="components/footer.html"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js" defer></script>
-  <script src="js/script.js" defer></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Journal — NICCO® Creative Developer &amp; Visual Designer</title>
+    <meta name="description" content="Design notes, creative process, project updates, and visual culture by NICCO®." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/journal.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
