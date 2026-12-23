@@ -142,10 +142,16 @@ const shapes = [
 export function Footer() {
   const [positions, setPositions] = useState(initialPositions);
   const [dragging, setDragging] = useState("");
+  const [motionEnabled, setMotionEnabled] = useState(false);
+  const [motionPending, setMotionPending] = useState(false);
+  const [motionMessage, setMotionMessage] = useState("");
   const stageRef = useRef(null);
   const dragRef = useRef(null);
   const physicsRef = useRef(new Map());
   const startPhysicsRef = useRef(null);
+  const gravityRef = useRef({ x: 0, y: 1500 });
+  const orientationHandlerRef = useRef(null);
+  const orientationTimeoutRef = useRef(null);
   const movedLogo = useRef(false);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -189,7 +195,8 @@ export function Footer() {
         physicsRef.current.forEach((body) => {
           const halfWidth = Math.min(body.element.offsetWidth / 2, width / 2);
           const halfHeight = Math.min(body.element.offsetHeight / 2, height / 2);
-          body.vy += 1500 * delta;
+          body.vx += gravityRef.current.x * delta;
+          body.vy += gravityRef.current.y * delta;
           body.x += body.vx * delta;
           body.y += body.vy * delta;
           body.rotation += body.angularVelocity * delta;
@@ -234,6 +241,10 @@ export function Footer() {
     return () => {
       observer?.disconnect();
       window.cancelAnimationFrame(frame);
+      if (orientationHandlerRef.current) {
+        window.removeEventListener("deviceorientation", orientationHandlerRef.current, true);
+      }
+      window.clearTimeout(orientationTimeoutRef.current);
       startPhysicsRef.current = null;
       physicsRef.current.clear();
     };
@@ -336,6 +347,83 @@ export function Footer() {
     "--y": `${positions[key][1]}%`,
     "--rotate": `${angle}deg`
   });
+  const toggleMotionControl = async () => {
+    if (orientationHandlerRef.current) {
+      window.removeEventListener("deviceorientation", orientationHandlerRef.current, true);
+      orientationHandlerRef.current = null;
+      window.clearTimeout(orientationTimeoutRef.current);
+      gravityRef.current = { x: 0, y: 1500 };
+      setMotionEnabled(false);
+      setMotionMessage("Kontrol gyro dimatikan.");
+      return;
+    }
+
+    if (reduceMotion) {
+      setMotionMessage("Kontrol gyro nonaktif karena pengaturan reduce motion aktif.");
+      return;
+    }
+    if (!window.isSecureContext) {
+      setMotionMessage("Kontrol gyro memerlukan halaman HTTPS.");
+      return;
+    }
+
+    const orientationApi = window.DeviceOrientationEvent;
+    if (!orientationApi) {
+      setMotionMessage("Sensor orientasi tidak tersedia di perangkat ini.");
+      return;
+    }
+
+    setMotionPending(true);
+    try {
+      if (typeof orientationApi.requestPermission === "function") {
+        const permission = await orientationApi.requestPermission();
+        if (permission !== "granted") {
+          setMotionMessage("Izin sensor ditolak. Kamu tetap bisa menyeret bentuk.");
+          return;
+        }
+      }
+
+      startPhysicsRef.current?.();
+      let reference = null;
+      let receivedReading = false;
+      const handleOrientation = (event) => {
+        if (event.beta === null || event.gamma === null) return;
+        receivedReading = true;
+        window.clearTimeout(orientationTimeoutRef.current);
+        if (!reference) {
+          reference = { beta: event.beta, gamma: event.gamma };
+          return;
+        }
+
+        const normalizeAngle = (angle) => ((angle + 540) % 360) - 180;
+        const beta = normalizeAngle(event.beta - reference.beta) * (Math.PI / 180);
+        const gamma = normalizeAngle(event.gamma - reference.gamma) * (Math.PI / 180);
+        const tilt = Math.cos(beta) * Math.cos(gamma);
+        gravityRef.current = {
+          x: Math.sin(gamma) * Math.cos(beta) * 1500,
+          y: tilt * 1500
+        };
+      };
+
+      orientationHandlerRef.current = handleOrientation;
+      window.addEventListener("deviceorientation", handleOrientation, true);
+      setMotionEnabled(true);
+      setMotionMessage("Gyro aktif. Miringkan perangkat untuk menggerakkan bentuk.");
+      orientationTimeoutRef.current = window.setTimeout(() => {
+        if (receivedReading || orientationHandlerRef.current !== handleOrientation) return;
+        window.removeEventListener("deviceorientation", handleOrientation, true);
+        orientationHandlerRef.current = null;
+        gravityRef.current = { x: 0, y: 1500 };
+        setMotionEnabled(false);
+        setMotionMessage("Sensor orientasi tidak merespons. Drag tetap bisa digunakan.");
+      }, 3000);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "permintaan izin ditolak.";
+      setMotionMessage(`Izin sensor tidak berhasil: ${message}`);
+    } finally {
+      setMotionPending(false);
+    }
+  };
   const resetPositions = () => {
     const stage = stageRef.current;
     if (!stage || !physicsRef.current.size) {
@@ -357,8 +445,17 @@ export function Footer() {
         <div className="footer-lab-meta">
           <h2 id="footerLabTitle">NICCO® / FORM STUDY</h2>
           <p>Drag to throw · Arrow keys to move</p>
+          <button
+            className="footer-lab-motion"
+            type="button"
+            aria-label={motionEnabled ? "Matikan kontrol gyro" : "Aktifkan kontrol gyro"}
+            aria-pressed={motionEnabled}
+            disabled={motionPending}
+            onClick={toggleMotionControl}
+          >{motionPending ? "Meminta izin…" : motionEnabled ? "Gyro aktif" : "Gyro"}</button>
           <button className="footer-lab-reset" type="button" title="Reset positions" aria-label="Reset posisi bentuk" onClick={resetPositions}>↺</button>
         </div>
+        {motionMessage && <p className="footer-lab-motion-status" role="status">{motionMessage}</p>}
         <div className="footer-lab-stage" ref={stageRef} id="footerPlayground" role="group" aria-label="Bentuk bisa dilempar dengan pointer atau dipindahkan memakai tombol panah" tabIndex={-1} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag}>
           <a
             href="index.html#home"
