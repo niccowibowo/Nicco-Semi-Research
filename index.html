@@ -31,42 +31,82 @@
   <main id="main">
 
     <!-- ============ HERO ============ -->
-    <section id="home" class="hero">
-      <div class="container">
-        <div class="hero-meta" data-reveal>
-          <span class="status"><span class="status-dot"></span>Available for freelance</span>
-          <span class="hero-meta-item">Based in Indonesia</span>
-          <span class="hero-meta-item">Independent Creative Developer</span>
+    <section id="home" class="hero hero--cinematic" aria-label="NICCO creative studio introduction">
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-media-slide is-active" style="--hero-image:url('https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=2200&q=88')"></div>
+        <div class="hero-media-slide" style="--hero-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=88')"></div>
+        <div class="hero-media-slide" style="--hero-image:url('https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=2200&q=88')"></div>
+      </div>
+      <div class="hero-media-overlay" aria-hidden="true"></div>
+      <canvas class="hero-wave" id="heroWave" aria-hidden="true"></canvas>
+      <div class="hero-reference">
+        <div class="hero-slide-track" id="heroSlideTrack">
+          <article class="hero-slide is-active" data-hero-slide="0">
+            <p class="hero-reference-kicker">Independent Creative Studio · Indonesia · Est. 2024</p>
+            <h1 class="hero-reference-title">
+              We build <em>websites,</em><br />
+              for brands ready to grow.
+            </h1>
+            <p class="hero-reference-intro">
+              For founders and companies across industries — from creative practice
+              to technology, culture, and commerce. Strategy-led, art-driven,
+              and built from first brief to final experience.
+            </p>
+            <div class="hero-reference-actions">
+              <a href="contact.html" class="hero-call">Book a Call</a>
+              <a href="contact.html" class="hero-project">Start a Project</a>
+            </div>
+          </article>
+
+          <article class="hero-slide" data-hero-slide="1">
+            <p class="hero-reference-kicker">Strategy · Identity · Systems</p>
+            <h1 class="hero-reference-title">
+              We shape <em>identities</em><br />
+              people understand at once.
+            </h1>
+            <p class="hero-reference-intro">
+              Clear positioning becomes a visual language. We create brand systems
+              that stay recognisable from a first impression to every detail
+              that follows.
+            </p>
+            <div class="hero-reference-actions">
+              <a href="works.html#work" class="hero-call">Explore Identity</a>
+              <a href="contact.html" class="hero-project">Build a Brand</a>
+            </div>
+          </article>
+
+          <article class="hero-slide" data-hero-slide="2">
+            <p class="hero-reference-kicker">Digital · Motion · Experience</p>
+            <h1 class="hero-reference-title">
+              We make <em>brands move</em><br />
+              across every screen.
+            </h1>
+            <p class="hero-reference-intro">
+              Digital experiences should feel alive, but never confused. We combine
+              interface, interaction, motion, and craft into products with a clear
+              point of view.
+            </p>
+            <div class="hero-reference-actions">
+              <a href="works.html#work" class="hero-call">View Digital Work</a>
+              <a href="contact.html" class="hero-project">Create an Experience</a>
+            </div>
+          </article>
         </div>
 
-        <h1 class="hero-title reveal-words">
-          <span class="line">
-            <span class="word" style="--d:.05s"><span>Designing</span></span>
-            <span class="word" style="--d:.14s"><span><em>Ideas.</em></span></span>
-          </span>
-          <span class="line">
-            <span class="word" style="--d:.23s"><span>Building</span></span>
-            <span class="word" style="--d:.32s"><span><em>Experiences.</em></span></span>
-          </span>
-        </h1>
-
-        <div class="hero-bottom">
-          <p class="hero-intro" data-reveal data-delay="1">
-            A creative enthusiast blending visual communication, graphic design,
-            UI/UX, branding, and web development — crafting identities and digital
-            experiences that feel meaningful, not just functional.
-          </p>
-
-          <a href="works.html#work" class="btn btn-primary" data-magnetic data-reveal data-delay="2">
-            <span>Explore Selected Works</span>
-            <span class="btn-arrow" aria-hidden="true">↗</span>
-          </a>
+        <div class="hero-carousel-controls" aria-label="Hero carousel controls">
+          <button type="button" data-hero-prev aria-label="Previous hero slide">←</button>
+          <div class="hero-carousel-dots" role="tablist" aria-label="Choose hero slide">
+            <button type="button" class="is-active" data-hero-dot="0" aria-label="Show slide 1">01</button>
+            <button type="button" data-hero-dot="1" aria-label="Show slide 2">02</button>
+            <button type="button" data-hero-dot="2" aria-label="Show slide 3">03</button>
+          </div>
+          <button type="button" data-hero-next aria-label="Next hero slide">→</button>
         </div>
+      </div>
 
-        <div class="hero-foot" data-reveal data-delay="3">
-          <span class="scroll-hint"><span class="scroll-line"></span>Scroll to explore</span>
-          <span class="hero-index">© 2025 — PORTFOLIO</span>
-        </div>
+      <div class="hero-reference-meta">
+        <span id="heroSlideLabel">01 / Brand Story</span>
+        <span>Scroll to explore ↓</span>
       </div>
     </section>
 

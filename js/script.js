@@ -263,7 +263,96 @@
   }
 
   /* ---------------------------------------------------
-     7. CUSTOM CURSOR
+     7. HERO CAROUSEL
+  --------------------------------------------------- */
+  const hero = document.querySelector(".hero--cinematic");
+  const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
+  const heroDots = Array.from(document.querySelectorAll("[data-hero-dot]"));
+  const heroPrev = document.querySelector("[data-hero-prev]");
+  const heroNext = document.querySelector("[data-hero-next]");
+  const heroLabel = document.getElementById("heroSlideLabel");
+  let heroCurrent = 0;
+  let heroTimer = null;
+
+  function showHeroSlide(index) {
+    if (!heroSlides.length) return;
+    heroCurrent = (index + heroSlides.length) % heroSlides.length;
+    heroSlides.forEach(function (slide, slideIndex) {
+      slide.classList.toggle("is-active", slideIndex === heroCurrent);
+      slide.setAttribute("aria-hidden", slideIndex === heroCurrent ? "false" : "true");
+    });
+    heroDots.forEach(function (dot, dotIndex) {
+      dot.classList.toggle("is-active", dotIndex === heroCurrent);
+      dot.setAttribute("aria-selected", dotIndex === heroCurrent ? "true" : "false");
+    });
+    document.querySelectorAll(".hero-media-slide").forEach(function (media, mediaIndex) {
+      media.classList.toggle("is-active", mediaIndex === heroCurrent);
+    });
+    const labels = ["01 / Brand Story", "02 / Brand Identity", "03 / Digital Experience"];
+    if (heroLabel) heroLabel.textContent = labels[heroCurrent];
+  }
+
+  function stopHeroCarousel() {
+    if (heroTimer) window.clearInterval(heroTimer);
+    heroTimer = null;
+  }
+
+  function startHeroCarousel() {
+    stopHeroCarousel();
+    if (reduceMotion || document.hidden || !heroSlides.length) return;
+    heroTimer = window.setInterval(function () { showHeroSlide(heroCurrent + 1); }, 6500);
+  }
+
+  if (hero && heroSlides.length) {
+    heroPrev?.addEventListener("click", function () { showHeroSlide(heroCurrent - 1); startHeroCarousel(); });
+    heroNext?.addEventListener("click", function () { showHeroSlide(heroCurrent + 1); startHeroCarousel(); });
+    heroDots.forEach(function (dot) {
+      dot.addEventListener("click", function () { showHeroSlide(Number(dot.dataset.heroDot)); startHeroCarousel(); });
+    });
+    hero.addEventListener("mouseenter", stopHeroCarousel);
+    hero.addEventListener("mouseleave", startHeroCarousel);
+    hero.addEventListener("focusin", stopHeroCarousel);
+    hero.addEventListener("focusout", startHeroCarousel);
+    document.addEventListener("visibilitychange", function () {
+      document.hidden ? stopHeroCarousel() : startHeroCarousel();
+    });
+    showHeroSlide(0);
+    startHeroCarousel();
+  }
+
+  /* ---------------------------------------------------
+     8. INTERACTIVE HERO
+  --------------------------------------------------- */
+  const cinematicHero = document.querySelector(".hero--cinematic");
+  if (cinematicHero && finePointer && !reduceMotion) {
+    let heroFrame = 0;
+
+    cinematicHero.addEventListener("pointermove", function (event) {
+      if (heroFrame) return;
+      heroFrame = window.requestAnimationFrame(function () {
+        const rect = cinematicHero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        cinematicHero.style.setProperty("--hero-mx", (x * -12).toFixed(2) + "px");
+        cinematicHero.style.setProperty("--hero-my", (y * -8).toFixed(2) + "px");
+        cinematicHero.style.setProperty("--hero-orbit-x", (x * 26).toFixed(2) + "px");
+        cinematicHero.style.setProperty("--hero-orbit-y", (y * 18).toFixed(2) + "px");
+        cinematicHero.style.setProperty("--hero-orbit-r", ((x + y) * 5).toFixed(2) + "deg");
+        heroFrame = 0;
+      });
+    });
+
+    cinematicHero.addEventListener("pointerleave", function () {
+      cinematicHero.style.setProperty("--hero-mx", "0px");
+      cinematicHero.style.setProperty("--hero-my", "0px");
+      cinematicHero.style.setProperty("--hero-orbit-x", "0px");
+      cinematicHero.style.setProperty("--hero-orbit-y", "0px");
+      cinematicHero.style.setProperty("--hero-orbit-r", "0deg");
+    });
+  }
+
+  /* ---------------------------------------------------
+     8. CUSTOM CURSOR
   --------------------------------------------------- */
   if (finePointer && !reduceMotion) {
     const cursor = document.getElementById("cursor");
@@ -324,5 +413,97 @@
         el.style.transform = "translate(0,0)";
       });
     });
+  }
+
+  /* ---------------------------------------------------
+     8. HERO WAVE PARTICLES
+  --------------------------------------------------- */
+  const waveCanvas = document.getElementById("heroWave");
+  if (waveCanvas && !reduceMotion) {
+    const ctx = waveCanvas.getContext("2d");
+    let waveWidth = 0;
+    let waveHeight = 0;
+    let waveDpr = 1;
+    let waveFrame = 0;
+    let waveActive = true;
+    const mouse = { x: -1000, y: -1000, px: -1000, py: -1000, speed: 0 };
+
+    function resizeWave() {
+      const rect = cinematicHero?.getBoundingClientRect();
+      if (!rect) return;
+      waveWidth = rect.width;
+      waveHeight = rect.height;
+      waveDpr = Math.min(window.devicePixelRatio || 1, 2);
+      waveCanvas.width = Math.round(waveWidth * waveDpr);
+      waveCanvas.height = Math.round(waveHeight * waveDpr);
+      waveCanvas.style.width = waveWidth + "px";
+      waveCanvas.style.height = waveHeight + "px";
+      ctx.setTransform(waveDpr, 0, 0, waveDpr, 0, 0);
+    }
+
+    function drawWave(time) {
+      if (!waveActive) return;
+      ctx.clearRect(0, 0, waveWidth, waveHeight);
+      const spacingX = waveWidth < 700 ? 16 : 18;
+      const spacingY = waveWidth < 700 ? 16 : 18;
+      const t = time * 0.00018;
+
+      for (let y = -20; y < waveHeight + 20; y += spacingY) {
+        for (let x = -20; x < waveWidth + 20; x += spacingX) {
+          const mx = x - mouse.x;
+          const my = y - mouse.y;
+          const distance = Math.sqrt(mx * mx + my * my);
+          const influence = Math.max(0, 1 - distance / 190);
+          const flow = Math.sin(x * 0.006 + t * 4.2 + y * 0.004) * 3.2;
+          const ripple = influence * Math.sin(distance * 0.055 - t * 16) * 18;
+          const speedPush = influence * mouse.speed * 0.5;
+          const dx = (mx / (distance || 1)) * (ripple + speedPush);
+          const dy = (my / (distance || 1)) * (ripple + speedPush);
+          const px = x + dx + flow;
+          const py = y + dy + Math.cos(y * 0.008 - t * 3) * 2;
+
+          const alpha = 0.08 + influence * 0.34;
+          const size = influence > 0.15 ? 1.25 : 0.72;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255, 158, 98, ${alpha})`;
+          ctx.arc(px, py, size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      mouse.speed *= 0.94;
+      waveFrame = window.requestAnimationFrame(drawWave);
+    }
+
+    cinematicHero?.addEventListener("pointermove", function (event) {
+      const rect = cinematicHero.getBoundingClientRect();
+      mouse.px = mouse.x;
+      mouse.py = mouse.y;
+      mouse.x = event.clientX - rect.left;
+      mouse.y = event.clientY - rect.top;
+      if (mouse.px > -500) {
+        mouse.speed = Math.min(12, Math.hypot(mouse.x - mouse.px, mouse.y - mouse.py) * 0.45);
+      }
+    });
+
+    cinematicHero?.addEventListener("pointerleave", function () {
+      mouse.x = -1000;
+      mouse.y = -1000;
+      mouse.speed = 0;
+    });
+
+    const waveObserver = new IntersectionObserver(function (entries) {
+      waveActive = entries[0].isIntersecting;
+      if (waveActive && !waveFrame) waveFrame = window.requestAnimationFrame(drawWave);
+      if (!waveActive && waveFrame) {
+        window.cancelAnimationFrame(waveFrame);
+        waveFrame = 0;
+      }
+    });
+    waveObserver.observe(cinematicHero);
+
+    window.addEventListener("resize", resizeWave);
+    resizeWave();
+    waveFrame = window.requestAnimationFrame(drawWave);
   }
 })();
