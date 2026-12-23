@@ -352,6 +352,39 @@
   }
 
   /* ---------------------------------------------------
+     8. ABOUT IMAGE TILT
+  --------------------------------------------------- */
+  const aboutTilt = document.querySelector("[data-about-tilt]");
+  if (aboutTilt && finePointer && !reduceMotion) {
+    let tiltFrame = 0;
+
+    aboutTilt.addEventListener("pointermove", function (event) {
+      if (tiltFrame) return;
+      tiltFrame = window.requestAnimationFrame(function () {
+        const rect = aboutTilt.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        const rotateX = (y * -10).toFixed(2);
+        const rotateY = (x * 10).toFixed(2);
+
+        aboutTilt.style.transform =
+          "perspective(900px) rotateX(" + rotateX + "deg) rotateY(" +
+          rotateY + "deg) scale3d(1.02, 1.02, 1.02)";
+        tiltFrame = 0;
+      });
+    });
+
+    aboutTilt.addEventListener("pointerleave", function () {
+      if (tiltFrame) {
+        window.cancelAnimationFrame(tiltFrame);
+        tiltFrame = 0;
+      }
+      aboutTilt.style.transform =
+        "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+    });
+  }
+
+  /* ---------------------------------------------------
      8. CUSTOM CURSOR
   --------------------------------------------------- */
   if (finePointer && !reduceMotion) {

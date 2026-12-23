@@ -10,6 +10,9 @@
   overflow: hidden;
   border-radius: 4px;
   background: #e6e5e0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.55s var(--ease);
 }
 .about-image img {
   width: 100%;
