@@ -144,20 +144,130 @@ export function Footer() {
   const [dragging, setDragging] = useState("");
   const stageRef = useRef(null);
   const dragRef = useRef(null);
+  const physicsRef = useRef(new Map());
+  const startPhysicsRef = useRef(null);
   const movedLogo = useRef(false);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+
+    let frame = 0;
+    let previousTime = 0;
+    const applyPosition = (body) => {
+      body.element.style.left = `${(body.x / stage.clientWidth) * 100}%`;
+      body.element.style.top = `${(body.y / stage.clientHeight) * 100}%`;
+      body.element.style.setProperty("--physics-rotation", `${body.rotation}deg`);
+    };
+    const startPhysics = () => {
+      if (!physicsRef.current.size) {
+        const stageRect = stage.getBoundingClientRect();
+        stage.querySelectorAll("[data-physics-key]").forEach((element) => {
+          const rect = element.getBoundingClientRect();
+          const key = element.dataset.physicsKey;
+          physicsRef.current.set(key, {
+            element,
+            x: rect.left - stageRect.left + rect.width / 2,
+            y: rect.top - stageRect.top + rect.height / 2,
+            vx: Math.random() * 100 - 50,
+            vy: 0,
+            rotation: 0,
+            angularVelocity: Math.random() * 50 - 25
+          });
+        });
+      }
+
+      if (reduceMotion || frame) return;
+      previousTime = performance.now();
+      const animate = (time) => {
+        const delta = Math.min((time - previousTime) / 1000, 0.032);
+        previousTime = time;
+        const width = stage.clientWidth;
+        const height = stage.clientHeight;
+
+        physicsRef.current.forEach((body) => {
+          const halfWidth = Math.min(body.element.offsetWidth / 2, width / 2);
+          const halfHeight = Math.min(body.element.offsetHeight / 2, height / 2);
+          body.vy += 1500 * delta;
+          body.x += body.vx * delta;
+          body.y += body.vy * delta;
+          body.rotation += body.angularVelocity * delta;
+
+          if (body.x < halfWidth || body.x > width - halfWidth) {
+            body.x = Math.max(halfWidth, Math.min(width - halfWidth, body.x));
+            body.vx *= -0.72;
+            body.angularVelocity *= 0.82;
+          }
+          if (body.y < halfHeight) {
+            body.y = halfHeight;
+            body.vy = Math.abs(body.vy) * 0.64;
+            body.angularVelocity *= 0.86;
+          } else if (body.y > height - halfHeight) {
+            body.y = height - halfHeight;
+            body.vy = Math.abs(body.vy) < 48 ? 0 : -Math.abs(body.vy) * 0.64;
+            body.angularVelocity *= 0.86;
+          }
+          body.vx *= Math.pow(0.992, delta * 60);
+          applyPosition(body);
+        });
+
+        frame = window.requestAnimationFrame(animate);
+      };
+      frame = window.requestAnimationFrame(animate);
+    };
+
+    startPhysicsRef.current = startPhysics;
+    let observer;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          startPhysics();
+          observer.disconnect();
+        }
+      }, { threshold: 0.05 });
+      observer.observe(stage);
+    } else {
+      startPhysics();
+    }
+
+    return () => {
+      observer?.disconnect();
+      window.cancelAnimationFrame(frame);
+      startPhysicsRef.current = null;
+      physicsRef.current.clear();
+    };
+  }, [reduceMotion]);
+
+  const setBodyPosition = (body, stage, x, y) => {
+    const halfWidth = Math.min(body.element.offsetWidth / 2, stage.clientWidth / 2);
+    const halfHeight = Math.min(body.element.offsetHeight / 2, stage.clientHeight / 2);
+    body.x = Math.max(halfWidth, Math.min(stage.clientWidth - halfWidth, x));
+    body.y = Math.max(halfHeight, Math.min(stage.clientHeight - halfHeight, y));
+    body.element.style.left = `${(body.x / stage.clientWidth) * 100}%`;
+    body.element.style.top = `${(body.y / stage.clientHeight) * 100}%`;
+  };
 
   const startDrag = (event, key) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     const stage = stageRef.current;
+    startPhysicsRef.current?.();
+    const body = physicsRef.current.get(key);
+    if (!stage || !body) return;
     const rect = event.currentTarget.getBoundingClientRect();
     event.currentTarget.setPointerCapture(event.pointerId);
     dragRef.current = {
       key,
+      body,
       moved: false,
       offsetX: event.clientX - (rect.left + rect.width / 2),
-      offsetY: event.clientY - (rect.top + rect.height / 2)
+      offsetY: event.clientY - (rect.top + rect.height / 2),
+      lastX: event.clientX,
+      lastY: event.clientY,
+      lastTime: performance.now()
     };
+    body.vx = 0;
+    body.vy = 0;
     setDragging(key);
     if (key === "logo") movedLogo.current = false;
     event.preventDefault();
@@ -167,14 +277,22 @@ export function Footer() {
   const moveDrag = (event) => {
     if (!dragRef.current || !stageRef.current) return;
     const drag = dragRef.current;
-    if (Math.abs(event.movementX) + Math.abs(event.movementY) > 2) {
+    const now = performance.now();
+    const elapsed = Math.max((now - drag.lastTime) / 1000, 0.001);
+    const deltaX = event.clientX - drag.lastX;
+    const deltaY = event.clientY - drag.lastY;
+    drag.body.vx = Math.max(-2200, Math.min(2200, deltaX / elapsed));
+    drag.body.vy = Math.max(-2200, Math.min(2200, deltaY / elapsed));
+    drag.body.angularVelocity = drag.body.vx * 0.12;
+    if (Math.abs(deltaX) + Math.abs(deltaY) > 2) {
       drag.moved = true;
       if (drag.key === "logo") movedLogo.current = true;
     }
     const rect = stageRef.current.getBoundingClientRect();
-    const x = Math.max(4, Math.min(96, ((event.clientX - rect.left - drag.offsetX) / rect.width) * 100));
-    const y = Math.max(6, Math.min(94, ((event.clientY - rect.top - drag.offsetY) / rect.height) * 100));
-    setPositions((current) => ({ ...current, [drag.key]: [x, y] }));
+    setBodyPosition(drag.body, stageRef.current, event.clientX - rect.left - drag.offsetX, event.clientY - rect.top - drag.offsetY);
+    drag.lastX = event.clientX;
+    drag.lastY = event.clientY;
+    drag.lastTime = now;
   };
 
   const finishDrag = () => {
@@ -191,8 +309,16 @@ export function Footer() {
     }[event.key];
     if (!direction) return;
     event.preventDefault();
-    const rect = stageRef.current.getBoundingClientRect();
+    const stage = stageRef.current;
+    const body = physicsRef.current.get(key);
     const step = event.shiftKey ? 32 : 14;
+    if (stage && body) {
+      setBodyPosition(body, stage, body.x + direction[0] * step, body.y + direction[1] * step);
+      body.vx = 0;
+      body.vy = 0;
+      return;
+    }
+    const rect = stage.getBoundingClientRect();
     setPositions((current) => {
       const [x, y] = current[key];
       return {
@@ -210,18 +336,34 @@ export function Footer() {
     "--y": `${positions[key][1]}%`,
     "--rotate": `${angle}deg`
   });
+  const resetPositions = () => {
+    const stage = stageRef.current;
+    if (!stage || !physicsRef.current.size) {
+      setPositions({ ...initialPositions });
+      return;
+    }
+    physicsRef.current.forEach((body, key) => {
+      const [x, y] = initialPositions[key];
+      setBodyPosition(body, stage, (x / 100) * stage.clientWidth, (y / 100) * stage.clientHeight);
+      body.vx = 0;
+      body.vy = 0;
+      body.angularVelocity = 0;
+    });
+  };
 
   return <footer className="footer">
     <section className="footer-lab" aria-labelledby="footerLabTitle">
       <div className="footer-lab-inner">
         <div className="footer-lab-meta">
           <h2 id="footerLabTitle">NICCO® / FORM STUDY</h2>
-          <button className="footer-lab-reset" type="button" title="Reset positions" aria-label="Reset posisi bentuk" onClick={() => setPositions(initialPositions)}>↺</button>
+          <p>Drag to throw · Arrow keys to move</p>
+          <button className="footer-lab-reset" type="button" title="Reset positions" aria-label="Reset posisi bentuk" onClick={resetPositions}>↺</button>
         </div>
-        <div className="footer-lab-stage" ref={stageRef} id="footerPlayground" role="group" aria-label="Bentuk geometris yang bisa dipindahkan" tabIndex={-1} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag}>
+        <div className="footer-lab-stage" ref={stageRef} id="footerPlayground" role="group" aria-label="Bentuk bisa dilempar dengan pointer atau dipindahkan memakai tombol panah" tabIndex={-1} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag}>
           <a
             href="index.html#home"
             className={`footer-logo${dragging === "logo" ? " is-dragging" : ""}`}
+            data-physics-key="logo"
             style={positionStyle("logo")}
             aria-label="NICCO, seret untuk memindahkan atau tekan Enter untuk kembali ke atas"
             aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"
@@ -239,6 +381,7 @@ export function Footer() {
           {shapes.map(([key, label], index) => (
             <button
               className={`geo-shape geo-shape--${key}${dragging === key ? " is-dragging" : ""}`}
+              data-physics-key={key}
               style={positionStyle(key, [-12, 8, 0, 18, -10, 12, -5, 14][index])}
               type="button"
               key={key}

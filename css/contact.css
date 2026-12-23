@@ -26,8 +26,8 @@
 }
 .contact-intro h1 {
   font-size: clamp(4rem, 8vw, 8.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.06em;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
   font-weight: 500;
 }
 .contact-intro h1 em {

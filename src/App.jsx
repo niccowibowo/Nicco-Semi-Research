@@ -90,12 +90,14 @@ export default function App() {
     <a className="skip-link" href="#main">Skip to content</a>
     <Cursor />
     <Navbar activePage={activePage} />
-    <main id="main">
-      <Suspense fallback={null}>
-        <Page />
-      </Suspense>
-    </main>
-    <Footer />
-    <RevealEffects />
+    <Suspense fallback={null}>
+      <>
+        <main id="main">
+          <Page />
+        </main>
+        <Footer />
+        <RevealEffects />
+      </>
+    </Suspense>
   </>;
 }

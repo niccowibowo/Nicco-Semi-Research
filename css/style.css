@@ -37,7 +37,7 @@ body {
   color: var(--primary);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -363,8 +363,8 @@ h1, h2, h3, h4, h5, p { margin: 0; }
   margin: clamp(20px, 4vh, 48px) auto 0;
   font-family: var(--font-serif);
   font-size: clamp(3.2rem, 7vw, 8.4rem);
-  line-height: 0.88;
-  letter-spacing: -0.055em;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
   text-align: center;
   font-weight: 400;
   color: #f7f7f4;
@@ -811,6 +811,7 @@ body.modal-open { overflow: hidden; }
 [data-reveal].is-visible { opacity: 1; transform: none; }
 
 .reveal-words .word { display: inline-block; }
+.reveal-words .word + .word { margin-left: 0.14em; }
 .reveal-words .word > span {
   display: inline-block;
   transform: translateY(110%);
@@ -845,7 +846,7 @@ body.modal-open { overflow: hidden; }
 
   .hero--cinematic { height: 820px; min-height: 820px; padding-top: 82px; }
   .hero-reference { width: 100%; margin-left: 0; }
-  .hero-reference-title { font-size: clamp(3.8rem, 13vw, 6.2rem); line-height: 0.88; }
+  .hero-reference-title { font-size: clamp(3.8rem, 13vw, 6.2rem); line-height: 0.96; }
   .hero-reference-intro { max-width: 38ch; font-size: 0.9rem; }
   .hero-reference-meta { bottom: 18px; }
   .hero-ticker-track { gap: 24px; }
@@ -958,8 +959,8 @@ body.modal-open { overflow: hidden; }
   margin: 0;
   font-family: "Instrument Serif", Georgia, serif;
   font-size: clamp(4.2rem, 6.2vw, 7.2rem);
-  line-height: 0.88;
-  letter-spacing: -0.055em;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
   font-weight: 400;
   text-wrap: balance;
   color: #f7f7f4;
@@ -968,7 +969,7 @@ body.modal-open { overflow: hidden; }
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   color: #ff9e62;
 }
 .hero-reference-intro {
