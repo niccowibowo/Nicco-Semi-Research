@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Details — NICCO®</title>
+  <meta name="description" content="Portfolio project details and visual case studies by NICCO®." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/project.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <div data-include="components/navbar.html"></div>
+
+  <main id="main">
+    <section class="project-page" id="projectCarousel" aria-label="Portfolio project details">
+      <div class="project-shell">
+        <header class="project-page-head">
+          <a class="project-back" href="works.html">← All projects</a>
+          <span class="project-status" id="projectStatus">Case Study</span>
+        </header>
+
+        <div class="project-layout">
+          <div class="project-gallery">
+            <div class="project-gallery-track" id="projectGalleryTrack"></div>
+
+            <div class="gallery-controls">
+              <button class="carousel-arrow" type="button" data-gallery-prev aria-label="Previous image">←</button>
+              <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Choose project image"></div>
+              <button class="carousel-arrow" type="button" data-gallery-next aria-label="Next image">→</button>
+            </div>
+          </div>
+
+          <aside class="project-detail">
+            <div>
+              <p class="project-category" id="projectCategory"></p>
+              <h1 id="projectTitle"></h1>
+              <p class="project-summary" id="projectSummary"></p>
+            </div>
+            <dl class="project-facts" id="projectFacts"></dl>
+          </aside>
+        </div>
+
+        <nav class="project-pagination" aria-label="Other projects">
+          <a data-prev-project href="works.html" aria-label="Previous project">← Previous</a>
+          <a data-next-project href="works.html" aria-label="Next project">Next →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="components/footer.html"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

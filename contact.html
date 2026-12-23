@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — NICCO® Creative Developer &amp; Visual Designer</title>
+  <meta name="description" content="Start a project or send a message to NICCO®." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <div data-include="components/navbar.html"></div>
+
+  <main id="main">
+    <section class="contact-page" aria-labelledby="contactTitle">
+      <div class="contact-shell">
+        <header class="contact-page-head">
+          <p class="contact-eyebrow">Available for freelance / 2026</p>
+          <a class="contact-email" href="mailto:niccowibowo0@gmail.com">niccowibowo0@gmail.com ↗</a>
+        </header>
+
+        <div class="contact-layout">
+          <div class="contact-intro">
+            <h1 id="contactTitle">Let's make<br /><em>it happen.</em></h1>
+            <p>Have a project, collaboration, or question? Send a short brief and I’ll get back to you.</p>
+
+            <dl class="contact-details">
+              <div><dt>Location</dt><dd>Indonesia / Remote</dd></div>
+              <div><dt>Response</dt><dd>Usually within 1–2 days</dd></div>
+            </dl>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contactName">Name</label>
+                <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+              </div>
+              <div class="form-field">
+                <label for="contactEmail">Email</label>
+                <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contactSubject">Project type</label>
+              <select id="contactSubject" name="subject" required>
+                <option value="" selected disabled>Choose a service</option>
+                <option>Visual Identity &amp; Branding</option>
+                <option>UI/UX Design</option>
+                <option>Website Design &amp; Development</option>
+                <option>Graphic Design</option>
+                <option>Creative Digital Solution</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contactBudget">Budget range</label>
+              <select id="contactBudget" name="budget">
+                <option value="Not specified">Not specified</option>
+                <option>Below IDR 5 million</option>
+                <option>IDR 5–15 million</option>
+                <option>IDR 15–30 million</option>
+                <option>Above IDR 30 million</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contactMessage">Tell me about the project</label>
+              <textarea id="contactMessage" name="message" rows="6" placeholder="Project goals, timeline, deliverables…" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="contact-submit" type="submit">
+                <span>Send Message</span><span aria-hidden="true">↗</span>
+              </button>
+              <button class="contact-copy" type="button" id="copyMessage">Copy message</button>
+            </div>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="components/footer.html"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+.work-toolbar {
+  display: inline-flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.work-filter { display: inline-flex; flex-direction: column; gap: 5px; }
+.work-filter label {
+  font-size: 0.62rem;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.work-toolbar label {
+  font-size: 0.72rem;
+  color: var(--secondary);
+}
+.work-toolbar select {
+  min-height: 40px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.work-toolbar select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.work-toolbar .section-count { align-self: center; }
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(20px, 3vw, 48px);
+  row-gap: clamp(60px, 9vw, 140px);
+}
+
+.work-item { position: relative; min-width: 0; align-self: start; }
+.work-item--a { grid-column: 1 / 8; grid-row: 1; }
+.work-item--b { grid-column: 9 / 13; grid-row: 1; margin-top: clamp(60px, 10vw, 150px); }
+.work-item--c { grid-column: 1 / 5; grid-row: 2; }
+.work-item--d { grid-column: 6 / 13; grid-row: 2; margin-top: clamp(40px, 6vw, 90px); }
+
+.work-image {
+  display: block;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #e6e5e0;
+  border-radius: 4px;
+}
+.work-item--a .work-image { aspect-ratio: 4 / 3; }
+.work-item--b .work-image { aspect-ratio: 3 / 4; }
+.work-item--c .work-image { aspect-ratio: 1 / 1; }
+.work-item--d .work-image { aspect-ratio: 16 / 10; }
+
+.work-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+  transition: filter 0.7s var(--ease);
+  filter: grayscale(18%);
+  will-change: transform;
+}
+.work-item:hover .work-image img { filter: grayscale(0%); }
+
+.work-view {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  background: var(--bg);
+  color: var(--primary);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  border-radius: 999px;
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.work-item:hover .work-view {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.work-info { margin-top: 20px; }
+.work-info-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.work-title {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.work-year {
+  font-size: 0.75rem;
+  color: var(--secondary);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.work-cat {
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.work-desc {
+  font-size: 0.88rem;
+  color: #5a5a5a;
+  line-height: 1.55;
+  margin-top: 12px;
+  max-width: 46ch;
+}
+.work-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--primary);
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.work-btn span { transition: transform 0.4s var(--ease); }
+.work-btn:hover { color: var(--accent); border-color: var(--accent); }
+.work-btn:hover span { transform: translate(3px, -3px); }
+
+@media (max-width: 860px) {
+  .section-head:has(.work-toolbar) { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .work-toolbar { width: 100%; justify-content: flex-start; }
+  .work-filter { flex: 1 1 140px; }
+  .work-toolbar select { width: 100%; }
+  .work-toolbar .section-count { margin-left: auto; }
+
+  .works-grid { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 56px; }
+  .work-item--a,
+  .work-item--b,
+  .work-item--c,
+  .work-item--d { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+  .work-item .work-image { aspect-ratio: 4 / 3; }
+  .work-item--b .work-image { aspect-ratio: 3 / 4; }
+}
