@@ -10,7 +10,7 @@ export function initNavbar() {
 
   if (pageName === "works.html" || pageName === "project.html") activePage = "work";
   else if (pageName === "about.html") activePage = "about";
-  else if (pageName === "journal.html") activePage = "journal";
+  else if (pageName === "journal.html" || pageName === "article.html") activePage = "journal";
   else if (pageName === "contact.html") activePage = "contact";
 
   document.querySelectorAll(".nav-links a, .mobile-menu-inner a").forEach(function (link) {
@@ -20,7 +20,7 @@ export function initNavbar() {
     if (href.includes("#home") || href === "index.html") key = "home";
     else if (href.includes("works.html") || href.includes("project.html")) key = "work";
     else if (href.includes("about.html")) key = "about";
-    else if (href.includes("journal.html")) key = "journal";
+    else if (href.includes("journal.html") || href.includes("article.html")) key = "journal";
     else if (href.includes("contact.html")) key = "contact";
 
     if (key === activePage) {

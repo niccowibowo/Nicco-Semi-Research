@@ -31,54 +31,7 @@
           <p class="journal-intro">Catatan tentang proses kreatif, budaya visual, teknologi, dan perkembangan terbaru dari studio NICCO®.</p>
         </header>
 
-        <div class="journal-toolbar" aria-label="Filter journal">
-          <button class="journal-filter is-active" type="button" data-journal-filter="all">All <span>04</span></button>
-          <button class="journal-filter" type="button" data-journal-filter="design">Design <span>02</span></button>
-          <button class="journal-filter" type="button" data-journal-filter="process">Process <span>01</span></button>
-          <button class="journal-filter" type="button" data-journal-filter="news">News <span>01</span></button>
-        </div>
-
-        <div class="journal-grid">
-          <article class="journal-card journal-card--feature" data-journal-category="design" data-reveal>
-            <a class="journal-image" href="#" aria-label="Read Designing systems, not just screens">
-              <img src="https://picsum.photos/seed/nicco-journal-system/1600/1050" alt="Abstract visual design system" />
-              <span class="journal-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="journal-meta"><span>Design</span><time datetime="2026-12-18">18 Dec 2026</time></div>
-            <h2><a href="#">Designing systems, not just screens</a></h2>
-            <p>Why consistent components, flexible grids, and clear visual rules create better digital identities.</p>
-          </article>
-
-          <article class="journal-card" data-journal-category="process" data-reveal>
-            <a class="journal-image" href="#" aria-label="Read Behind the SIROBOT case study">
-              <img src="https://picsum.photos/seed/nicco-journal-process/1000/1250" alt="Creative process sketches and interface notes" />
-              <span class="journal-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="journal-meta"><span>Process</span><time datetime="2026-11-29">29 Nov 2026</time></div>
-            <h2><a href="#">Behind the SIROBOT case study</a></h2>
-            <p>From user needs and content structure to a modular web experience for a robotics community.</p>
-          </article>
-
-          <article class="journal-card" data-journal-category="news" data-reveal>
-            <a class="journal-image" href="#" aria-label="Read NICCO portfolio 2026 is now live">
-              <img src="https://picsum.photos/seed/nicco-journal-news/1200/900" alt="NICCO portfolio announcement" />
-              <span class="journal-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="journal-meta"><span>News</span><time datetime="2026-11-10">10 Nov 2026</time></div>
-            <h2><a href="#">NICCO portfolio 2026 is now live</a></h2>
-            <p>A new collection of brand, interface, and creative coding work presented as a complete studio archive.</p>
-          </article>
-
-          <article class="journal-card journal-card--wide" data-journal-category="design" data-reveal>
-            <a class="journal-image" href="#" aria-label="Read Typography that gives digital brands a voice">
-              <img src="https://picsum.photos/seed/nicco-journal-type/1600/900" alt="Editorial typography composition" />
-              <span class="journal-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="journal-meta"><span>Design</span><time datetime="2026-10-22">22 Oct 2026</time></div>
-            <h2><a href="#">Typography that gives digital brands a voice</a></h2>
-            <p>Choosing type is not only a visual decision—it defines rhythm, tone, hierarchy, and the personality of an experience.</p>
-          </article>
-        </div>
+        <div data-include="components/journal-list.html"></div>
 
         <aside class="journal-newsletter" aria-label="Journal newsletter">
           <p>Occasional notes on design, process, and new work.</p>
@@ -87,6 +40,8 @@
       </div>
     </section>
   </main>
+
+  <div data-include="components/journal-card.html"></div>
 
   <div data-include="components/footer.html"></div>
 

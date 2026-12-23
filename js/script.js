@@ -19,13 +19,14 @@
     })
   );
 
-  const [{ initNavbar }, { initFooter }, { initSelectedWorks }, { initProjectCarousel }, { initContactForm }, { initJournalFilter }] = await Promise.all([
+  const [{ initNavbar }, { initFooter }, { initSelectedWorks }, { initProjectCarousel }, { initContactForm }, { initJournalFilter }, { initJournalDetail }] = await Promise.all([
     import("./navbar.js"),
     import("./footer.js"),
     import("./selected-works.js"),
     import("./project-carousel.js"),
     import("./contact.js"),
     import("./journal.js"),
+    import("./journal-detail.js"),
   ]);
   initNavbar();
   initFooter();
@@ -33,6 +34,7 @@
   initProjectCarousel();
   initContactForm();
   initJournalFilter();
+  initJournalDetail();
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
