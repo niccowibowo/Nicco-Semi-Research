@@ -259,8 +259,8 @@ h1, h2, h3, h4, h5, p { margin: 0; }
 .hero-media-overlay {
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(5, 18, 35, 0.92) 0%, rgba(5, 18, 35, 0.66) 54%, rgba(5, 18, 35, 0.38) 100%),
-    linear-gradient(180deg, rgba(5, 18, 35, 0.12) 0%, rgba(5, 18, 35, 0.56) 100%);
+    linear-gradient(90deg, rgba(35, 12, 5, 0.92) 0%, rgba(35, 23, 5, 0.66) 54%, rgba(5, 18, 35, 0.38) 100%),
+    linear-gradient(180deg, rgba(35, 22, 5, 0.12) 0%, rgba(35, 14, 5, 0.56) 100%);
 }
 .hero--cinematic::before { z-index: 2; }
 .hero--cinematic::after { z-index: 2; }
@@ -386,7 +386,7 @@ h1, h2, h3, h4, h5, p { margin: 0; }
 .hero--cinematic .hero-bottom { margin-top: 0; }
 .hero--cinematic .btn-primary {
   background: #f7f7f4;
-  color: #09063a;
+  color: #3a1f06;
   border-color: #f7f7f4;
 }
 .hero--cinematic .btn-primary:hover { background: #ff9e62; border-color: #ff9e62; color: #09063a; }

@@ -84,6 +84,14 @@
   transition: transform 0.45s var(--ease);
 }
 .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-links a.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-links a.is-active {
+  font-weight: 600;
+}
 
 .menu-toggle {
   display: none;
@@ -142,6 +150,9 @@
 }
 .mobile-menu ul li:hover::before,
 .mobile-menu ul li:focus-within::before { transform: translateX(0); }
+.mobile-menu ul li.is-active::before {
+  transform: translateX(0);
+}
 .mobile-menu ul a {
   display: flex;
   align-items: baseline;
@@ -157,6 +168,13 @@
 .mobile-menu ul a:focus-visible { color: #07142d; padding-left: 14px; }
 .mobile-menu ul a:hover span,
 .mobile-menu ul a:focus-visible span { color: rgba(7,20,45,0.62); }
+.mobile-menu ul li.is-active a {
+  color: #07142d;
+  padding-left: 14px;
+}
+.mobile-menu ul li.is-active a span {
+  color: rgba(7, 20, 45, 0.62);
+}
 .mobile-menu ul a span::after {
   content: "";
   position: absolute;
