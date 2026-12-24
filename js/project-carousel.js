@@ -4,9 +4,9 @@ export function initProjectCarousel() {
 
   const projects = {
     sirobot: {
-      title: "SIROBOT", category: "Digital Experience / Web Development", year: "2024",
+      title: "SIROBOT", category: "Digital Experience / Web Development", year: "2026",
       summary: "A community-focused digital platform that brings robotics education, organizational information, and student activity together in one clear ecosystem.",
-      youtubeUrl: "https://www.youtube.com/watch?v=wzk_fX4FR78",
+      webkitURL: "https://sirobot-polije.vercel.app/",
       facts: [["Client", "UKM Robotika POLIJE"], ["Year", "2024"], ["Role", "UX, UI, Development"], ["Scope", "Web Platform"]],
       images: [
         ["assets/img/Modul.jpg", "SIROBOT edu Module"],
@@ -62,8 +62,8 @@ export function initProjectCarousel() {
   document.getElementById("projectTitle").textContent = project.title;
   document.getElementById("projectSummary").textContent = project.summary;
   const youtubeLink = document.getElementById("projectYoutube");
-  if (project.youtubeUrl) {
-    youtubeLink.href = project.youtubeUrl;
+  if (project.webkitURL) {
+    youtubeLink.href = project.webkitURL;
     youtubeLink.hidden = false;
   } else {
     youtubeLink.hidden = true;
