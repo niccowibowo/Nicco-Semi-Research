@@ -21,7 +21,7 @@ export function initProjectCarousel() {
       summary: "An expressive visual identity for a creative practice, built from modular typography, a tactile editorial grid, and a bold flexible color system.",
       facts: [["Client", "LOKARUPA Studio"], ["Year", "2024"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Brand System"]],
       images: [
-        ["https://picsum.photos/seed/lokarupa-logo/1600/1100", "LOKARUPA logo identity"],
+        ["assets/video/Comp 1_2.mp4", "LOKARUPA logo identity"],
         ["https://picsum.photos/seed/lokarupa-print/1600/1100", "LOKARUPA print applications"],
         ["https://picsum.photos/seed/lokarupa-packaging/1600/1100", "LOKARUPA packaging system"],
         ["https://picsum.photos/seed/lokarupa-social/1600/1100", "LOKARUPA social visual language"]
