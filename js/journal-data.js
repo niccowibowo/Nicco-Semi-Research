@@ -29,7 +29,7 @@ export const journalStories = [
     datetime: "2026-11-29",
     readTime: "5 minute read",
     excerpt: "From user needs and content structure to a modular web experience for a robotics community.",
-    image: "assets/img/berita/Sirobot Berita.jpg",
+    image: "assets/img/berita/Sirobot Berita.JPG",
     imageAlt: "Creative process sketches and interface notes",
     layout: "normal",
     body: [
