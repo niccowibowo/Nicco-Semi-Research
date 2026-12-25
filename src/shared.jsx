@@ -561,9 +561,9 @@ export function Footer() {
         </div>
         <div>
           <h5>Social</h5>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/niccohartawan_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/in/nicco-hartawan-wibowo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/niccowibowo" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="mailto:niccowibowo0@gmail.com">Email</a>
         </div>
       </nav>
