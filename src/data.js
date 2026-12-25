@@ -27,10 +27,10 @@ export const projects = [
     summary: "An expressive visual identity for a creative practice, built from modular typography, a tactile editorial grid, and a bold flexible color system.",
     facts: [["Client", "LOKARUPA Studio"], ["Year", "2024"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Brand System"]],
     media: [
-      { src: "assets/img/Works/Parasmesa/Comp 1_2.mp4", alt: "LOKARUPA logo identity", type : "video", autoplay: true, loop: true, muted: true },
-      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 47.png", alt: "LOKARUPA print applications" },
-      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 48.png", alt: "LOKARUPA packaging system" },
-      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 49.png", alt: "LOKARUPA social visual language" }
+      { src: "assets/img/Works/Parasmesa/Comp 1_2.mp4", alt: "PARASMESA brand video", type : "video", autoplay: true, loop: true, muted: true },
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 47.png", alt: "PARASMESA print applications" },
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 48.png", alt: "PARASMESA packaging system" },
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 49.png", alt: "PARASMESA social visual language" }
     ]
   },
   {
