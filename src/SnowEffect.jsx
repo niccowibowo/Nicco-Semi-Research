@@ -1,6 +1,6 @@
 
 import { useEffect, useRef } from "react";
-import "components/SnowEffect/SnowEffect.css";
+import "./SnowEffect.css";
 
 export default function SnowEffect({
   count = 100,
