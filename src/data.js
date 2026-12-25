@@ -135,7 +135,7 @@ export const workCards = [
     year: 2024,
     category: "Creative Branding / Visual Identity",
     description: "Eksplorasi identitas visual dan konsep creative studio yang menggabungkan branding, desain grafis, dan komunikasi visual.",
-    image: "assets/video/Comp 1_2.mp4",
+    image: "assets/img/Mockup parasmesa.png",
     imageAlt: "LOKARUPA visual identity preview",
     industry: "creative",
     services: ["branding", "graphic-design"]
