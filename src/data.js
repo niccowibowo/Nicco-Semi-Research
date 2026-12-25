@@ -27,10 +27,10 @@ export const projects = [
     summary: "An expressive visual identity for a creative practice, built from modular typography, a tactile editorial grid, and a bold flexible color system.",
     facts: [["Client", "LOKARUPA Studio"], ["Year", "2024"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Brand System"]],
     media: [
-      { src: "https://picsum.photos/seed/lokarupa-logo/1600/1100", alt: "LOKARUPA logo identity" },
-      { src: "https://picsum.photos/seed/lokarupa-print/1600/1100", alt: "LOKARUPA print applications" },
-      { src: "https://picsum.photos/seed/lokarupa-packaging/1600/1100", alt: "LOKARUPA packaging system" },
-      { src: "https://picsum.photos/seed/lokarupa-social/1600/1100", alt: "LOKARUPA social visual language" }
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 46.png", alt: "LOKARUPA logo identity" },
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 47.png", alt: "LOKARUPA print applications" },
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 48.png", alt: "LOKARUPA packaging system" },
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 49.png", alt: "LOKARUPA social visual language" }
     ]
   },
   {
@@ -131,14 +131,14 @@ export const workCards = [
   },
   {
     id: "lokarupa",
-    title: "LOKARUPA",
-    year: 2024,
+    title: "PARASMESA",
+    year: 2026,
     category: "Creative Branding / Visual Identity",
     description: "Eksplorasi identitas visual dan konsep creative studio yang menggabungkan branding, desain grafis, dan komunikasi visual.",
     image: "assets/img/Mockup parasmesa.png",
-    imageAlt: "LOKARUPA visual identity preview",
+    imageAlt: "PARASMESA visual identity preview",
     industry: "creative",
-    services: ["branding", "graphic-design"]
+    services: ["Organizational Design", "Vocal Group"]
   },
   {
     id: "jdn",
