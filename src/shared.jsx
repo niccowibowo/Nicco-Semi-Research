@@ -107,9 +107,9 @@ export function Navbar({ activePage }) {
       <div className="mobile-menu-footer">
         <a href="mailto:niccowibowo0@gmail.com">niccowibowo0@gmail.com</a>
         <div className="mobile-socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/niccohartawan_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/in/nicco-hartawan-wibowo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/niccowibowo" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </div>
