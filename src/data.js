@@ -25,12 +25,12 @@ export const projects = [
     category: "Organization / Visual Identity",
     year: "2024",
     summary: "An expressive visual identity for a creative practice, built from modular typography, a tactile editorial grid, and a bold flexible color system.",
-    facts: [["Client", "Parasmesa SMK 1 Jember"], ["Year", "2026"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Brand System"]],
+    facts: [["Client", "LOKARUPA Studio"], ["Year", "2024"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Brand System"]],
     media: [
       { src: "assets/img/Works/Parasmesa/Comp 1_2.mp4", alt: "PARASMESA brand video", type : "video", autoplay: true, loop: true, muted: true },
-      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 47.png", alt: "PARASMESA print applications" },
-      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 48.png", alt: "PARASMESA packaging system" },
-      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 49.png", alt: "PARASMESA social visual language" }
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 47.png", alt: "LOKARUPA print applications" },
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 48.png", alt: "LOKARUPA packaging system" },
+      { src: "assets/img/Works/Parasmesa/Slide 16_9 - 49.png", alt: "LOKARUPA social visual language" }
     ]
   },
   {
@@ -48,19 +48,6 @@ export const projects = [
     ]
   },
   {
-    id: "the-warmth-of-emanuel",
-    title: "THE WARMTH OF EMANUEL",
-    category: "Church Event / Visual Identity",
-    year: "2025",
-    summary: "A visual identity for a church event, exploring themes of warmth, community, and spiritual connection through design.",
-    facts: [["Client", "Emanuel Church"], ["Year", "2025"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Event Branding"]],
-    media: [
-      { src: "https://picsum.photos/seed/emanuel-poster/1600/1100", alt: "The Warmth of Emanuel poster" },
-      { src: "https://picsum.photos/seed/emanuel-banner/1600/1100", alt: "The Warmth of Emanuel banner" },
-      { src: "https://picsum.photos/seed/emanuel-invitation/1600/1100", alt: "The Warmth of Emanuel invitation" }
-    ]
-  },
-  {
     id: "experimental",
     title: "EXPERIMENTAL WORKS",
     category: "Creative Exploration",
@@ -73,22 +60,9 @@ export const projects = [
       { src: "https://picsum.photos/seed/experimental-code/1600/1100", alt: "Generative artwork" },
       { src: "https://picsum.photos/seed/experimental-poster/1600/1100", alt: "Experimental poster series" }
     ]
-  },
-  {
-    id: "the-warmth-of-emanuel",
-    title: "THE WARMTH OF EMANUEL",
-    category: "Church Event / Visual Identity",
-    year: "2025",
-    summary: "A visual identity for a church event, exploring themes of warmth, community, and spiritual connection through design.",
-    facts: [["Client", "Emanuel Church"], ["Year", "2025"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Event Branding"]],
-    media: [
-      { src: "https://picsum.photos/seed/emanuel-poster/1600/1100", alt: "The Warmth of Emanuel poster" },
-      { src: "https://picsum.photos/seed/emanuel-banner/1600/1100", alt: "The Warmth of Emanuel banner" },
-      { src: "https://picsum.photos/seed/emanuel-invitation/1600/1100", alt: "The Warmth of Emanuel invitation" }
-    ]
   }
-  
 ];
+
 export const toolGroups = [
   {
     title: "Design",
@@ -182,17 +156,6 @@ export const workCards = [
     title: "EXPERIMENTAL WORKS",
     year: 2025,
     category: "Creative Exploration",
-    description: "Kumpulan eksperimen visual, typography, motion design, dan digital artwork.",
-    image: "https://picsum.photos/seed/experimental-nicco/1400/900",
-    imageAlt: "Experimental works visual exploration",
-    industry: "art",
-    services: ["creative-exploration"]
-  },
-  {
-    id: "the-warmth-of-emanuel",
-    title: "THE WARMTH OF EMANUEL",
-    year: 2025,
-    category: "Church Event / Visual Identity",
     description: "Kumpulan eksperimen visual, typography, motion design, dan digital artwork.",
     image: "https://picsum.photos/seed/experimental-nicco/1400/900",
     imageAlt: "Experimental works visual exploration",
