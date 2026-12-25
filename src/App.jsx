@@ -1,7 +1,7 @@
 
 import { lazy, Suspense, useEffect } from "react";
 import { Cursor, Footer, Navbar } from "./shared.jsx";
-import SnowEffect from "./components/SnowEffect/SnowEffect";
+import SnowEffect from "./components/SnowEffect/SnowEffect.jsx";
 
 const pageLoaders = {
   home: lazy(() => import("./pages/Home.jsx")),
