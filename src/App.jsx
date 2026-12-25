@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Cursor, Footer, Navbar } from "./shared.jsx";
-import SnowEffect from "./components/SnowEffect/SnowEffect.jsx";
+import SnowEffect from "./SnowEffect.jsx";
 
 const ROUTE_BY_FILENAME = {
   "works.html": "works",
