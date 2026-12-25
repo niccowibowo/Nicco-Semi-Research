@@ -25,7 +25,7 @@ export const projects = [
     category: "Organization / Visual Identity",
     year: "2024",
     summary: "An expressive visual identity for a creative practice, built from modular typography, a tactile editorial grid, and a bold flexible color system.",
-    facts: [["Client", "LOKARUPA Studio"], ["Year", "2024"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Brand System"]],
+    facts: [["Client", "Parasmesa SMK 1 Jember"], ["Year", "2026"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Brand System"]],
     media: [
       { src: "assets/img/Works/Parasmesa/Comp 1_2.mp4", alt: "PARASMESA brand video", type : "video", autoplay: true, loop: true, muted: true },
       { src: "assets/img/Works/Parasmesa/Slide 16_9 - 47.png", alt: "PARASMESA print applications" },

@@ -23,9 +23,9 @@ const heroSlides = [
 ];
 
 const heroImages = [
-  "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=2200&q=88",
-  "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=88",
-  "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=2200&q=88"
+  "assets/img/Hero/Wallpaper LKRP.png",
+  "assets/img/Hero/hero-2.jpg",
+  "assets/img/Hero/hero-3.jpg"
 ];
 const services = ["Graphic Design", "Brand Identity", "UI/UX Design", "Web Development", "Creative Coding", "Digital Experience", "Motion & Visual Design"];
 
