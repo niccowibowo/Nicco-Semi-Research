@@ -73,25 +73,22 @@ export const projects = [
       { src: "https://picsum.photos/seed/experimental-code/1600/1100", alt: "Generative artwork" },
       { src: "https://picsum.photos/seed/experimental-poster/1600/1100", alt: "Experimental poster series" }
     ]
-  }
-  
-{
-    id: "experimental",
-    title: "EXPERIMENTAL WORKS",
-    category: "Creative Exploration",
+  },
+  {
+    id: "the-warmth-of-emanuel",
+    title: "THE WARMTH OF EMANUEL",
+    category: "Church Event / Visual Identity",
     year: "2025",
-    summary: "A continuing archive of visual experiments investigating typography, motion, texture, and playful interactions through creative coding.",
-    facts: [["Client", "Personal Exploration"], ["Year", "2025"], ["Role", "Design, Motion, Code"], ["Scope", "Digital Artwork"]],
+    summary: "A visual identity for a church event, exploring themes of warmth, community, and spiritual connection through design.",
+    facts: [["Client", "Emanuel Church"], ["Year", "2025"], ["Role", "Strategy, Identity, Art Direction"], ["Scope", "Event Branding"]],
     media: [
-      { src: "https://picsum.photos/seed/experimental-type/1600/1100", alt: "Experimental typography study" },
-      { src: "https://picsum.photos/seed/experimental-motion/1600/1100", alt: "Experimental motion graphic" },
-      { src: "https://picsum.photos/seed/experimental-code/1600/1100", alt: "Generative artwork" },
-      { src: "https://picsum.photos/seed/experimental-poster/1600/1100", alt: "Experimental poster series" }
+      { src: "https://picsum.photos/seed/emanuel-poster/1600/1100", alt: "The Warmth of Emanuel poster" },
+      { src: "https://picsum.photos/seed/emanuel-banner/1600/1100", alt: "The Warmth of Emanuel banner" },
+      { src: "https://picsum.photos/seed/emanuel-invitation/1600/1100", alt: "The Warmth of Emanuel invitation" }
     ]
   }
   
 ];
-
 export const toolGroups = [
   {
     title: "Design",
@@ -190,7 +187,7 @@ export const workCards = [
     imageAlt: "Experimental works visual exploration",
     industry: "art",
     services: ["creative-exploration"]
-  }
+  },
   {
     id: "the-warmth-of-emanuel",
     title: "THE WARMTH OF EMANUEL",
