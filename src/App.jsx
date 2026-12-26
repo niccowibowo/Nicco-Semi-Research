@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Cursor, Footer, Navbar } from "./shared.jsx";
-import SnowEffect from "./SnowEffect.jsx";
 
 const ROUTE_BY_FILENAME = {
   "works.html": "works",
@@ -162,13 +161,6 @@ export default function App() {
       </a>
 
       <Cursor />
-
-      <SnowEffect
-        count={120}
-        speed={1}
-        interactionRadius={120}
-        enabled={!reducedMotion}
-      />
 
       <Navbar activePage={activePage} />
 
